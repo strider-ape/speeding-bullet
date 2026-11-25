@@ -270,7 +270,7 @@ PlasmoidItem {
                 text:               "Today's Usage"
                 font.family:        interFont.status === FontLoader.Ready ? "Inter" : "sans-serif"
                 font.pixelSize:     Kirigami.Units.gridUnit * 0.85
-                font.weight:        Font.SemiBold
+                font.weight:        Font.DemiBold
                 font.letterSpacing: 1.2
                 color:              Kirigami.Theme.disabledTextColor
             }
