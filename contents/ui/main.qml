@@ -198,9 +198,9 @@ PlasmoidItem {
         readonly property int fSize: Math.round(Kirigami.Units.gridUnit * 0.68 * (Plasmoid.configuration.fontSizeScale || 1.0))
 
         // 1. Tell the panel's containment layout exactly how much space to allocate.
-        // We use Math.max to provide a safe fallback (≈ 90px) while the custom font loads,
+        // We use Math.max to provide a safe fallback (≈ 80px) while the custom font loads,
         // preventing the layout engine from ever registering a 0-width state.
-        Layout.minimumWidth: Math.max(Kirigami.Units.gridUnit * 5, dummyMetrics.advanceWidth + Kirigami.Units.largeSpacing)
+        Layout.minimumWidth: Math.max(Kirigami.Units.gridUnit * 4.5, dummyMetrics.advanceWidth + Kirigami.Units.smallSpacing)
         Layout.preferredWidth: Layout.minimumWidth
         
         // 2. Prevent greedy stretching if the panel has empty space.
@@ -219,8 +219,8 @@ PlasmoidItem {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            anchors.leftMargin: Kirigami.Units.largeSpacing / 2
-            anchors.rightMargin: Kirigami.Units.largeSpacing / 2
+            anchors.leftMargin: Kirigami.Units.smallSpacing / 2
+            anchors.rightMargin: Kirigami.Units.smallSpacing / 2
             columns: 2
             columnSpacing: Kirigami.Units.smallSpacing / 2
             rowSpacing: 0 // Stack rows tightly
