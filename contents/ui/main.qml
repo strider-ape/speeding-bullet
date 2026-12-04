@@ -213,9 +213,14 @@ PlasmoidItem {
             text: "↓  999.99 MB/s" // Widest possible expected string
         }
 
-        // 3. GridLayout ensures perfect alignment between arrows and values
+        // 3. GridLayout spans the full (fixed) width so the arrow column stays
+        // pinned to the left edge; only the right-aligned values change width.
         GridLayout {
-            anchors.centerIn: parent
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.leftMargin: Kirigami.Units.largeSpacing / 2
+            anchors.rightMargin: Kirigami.Units.largeSpacing / 2
             columns: 2
             columnSpacing: Kirigami.Units.smallSpacing
             rowSpacing: 0 // Stack rows tightly
@@ -225,7 +230,7 @@ PlasmoidItem {
                 text: "↓"
                 font.pixelSize: panelRoot.fSize
                 color: Kirigami.Theme.positiveTextColor
-                Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
+                Layout.alignment: Qt.AlignVCenter | Qt.AlignLeft
             }
             Text {
                 text: root.fmt(root.downloadSpeed)
@@ -241,7 +246,7 @@ PlasmoidItem {
                 text: "↑"
                 font.pixelSize: panelRoot.fSize
                 color: Kirigami.Theme.positiveTextColor
-                Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
+                Layout.alignment: Qt.AlignVCenter | Qt.AlignLeft
             }
             Text {
                 text: root.fmt(root.uploadSpeed)
