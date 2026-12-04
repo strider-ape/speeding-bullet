@@ -198,9 +198,9 @@ PlasmoidItem {
         readonly property int fSize: Math.round(Kirigami.Units.gridUnit * 0.68 * (Plasmoid.configuration.fontSizeScale || 1.0))
 
         // 1. Tell the panel's containment layout exactly how much space to allocate.
-        // We use Math.max to provide a safe fallback (≈ 100px) while the custom font loads,
+        // We use Math.max to provide a safe fallback (≈ 90px) while the custom font loads,
         // preventing the layout engine from ever registering a 0-width state.
-        Layout.minimumWidth: Math.max(Kirigami.Units.gridUnit * 5.5, dummyMetrics.advanceWidth + Kirigami.Units.largeSpacing)
+        Layout.minimumWidth: Math.max(Kirigami.Units.gridUnit * 5, dummyMetrics.advanceWidth + Kirigami.Units.largeSpacing)
         Layout.preferredWidth: Layout.minimumWidth
         
         // 2. Prevent greedy stretching if the panel has empty space.
@@ -210,7 +210,7 @@ PlasmoidItem {
             id: dummyMetrics
             font.family: interFont.name 
             font.pixelSize: panelRoot.fSize
-            text: "↓  999.99 MB/s" // Widest possible expected string
+            text: "↓ 999.99 MB/s" // Widest possible expected string
         }
 
         // 3. GridLayout spans the full (fixed) width so the arrow column stays
@@ -222,26 +222,10 @@ PlasmoidItem {
             anchors.leftMargin: Kirigami.Units.largeSpacing / 2
             anchors.rightMargin: Kirigami.Units.largeSpacing / 2
             columns: 2
-            columnSpacing: Kirigami.Units.smallSpacing
+            columnSpacing: Kirigami.Units.smallSpacing / 2
             rowSpacing: 0 // Stack rows tightly
 
-            // Row 1: Download
-            Text {
-                text: "↓"
-                font.pixelSize: panelRoot.fSize
-                color: Kirigami.Theme.positiveTextColor
-                Layout.alignment: Qt.AlignVCenter | Qt.AlignLeft
-            }
-            Text {
-                text: root.fmt(root.downloadSpeed)
-                font.pixelSize: panelRoot.fSize
-                font.family: interFont.name // Apply your custom font
-                color: Kirigami.Theme.textColor
-                Layout.fillWidth: true
-                horizontalAlignment: Text.AlignRight
-            }
-
-            // Row 2: Upload
+            // Row 1: Upload
             Text {
                 text: "↑"
                 font.pixelSize: panelRoot.fSize
@@ -250,6 +234,22 @@ PlasmoidItem {
             }
             Text {
                 text: root.fmt(root.uploadSpeed)
+                font.pixelSize: panelRoot.fSize
+                font.family: interFont.name // Apply your custom font
+                color: Kirigami.Theme.textColor
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignRight
+            }
+
+            // Row 2: Download
+            Text {
+                text: "↓"
+                font.pixelSize: panelRoot.fSize
+                color: Kirigami.Theme.positiveTextColor
+                Layout.alignment: Qt.AlignVCenter | Qt.AlignLeft
+            }
+            Text {
+                text: root.fmt(root.downloadSpeed)
                 font.pixelSize: panelRoot.fSize
                 font.family: interFont.name // Apply your custom font
                 color: Kirigami.Theme.textColor
