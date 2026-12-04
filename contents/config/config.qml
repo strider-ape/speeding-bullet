@@ -3,8 +3,8 @@ import org.kde.plasma.configuration
 
 ConfigModel {
     ConfigCategory {
-         name: "General"
-         icon: "preferences-system"
+         name: "Appearance"
+         icon: "preferences-desktop-font"
          source: "../ui/configGeneral.qml"
     }
 }
