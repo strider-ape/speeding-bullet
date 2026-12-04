@@ -163,16 +163,24 @@ PlasmoidItem {
             var totalRx = 0
             var totalTx = 0
             
+            // vnstat returns its newest day entry, which is still yesterday's
+            // until it first saves after midnight — only count today's.
+            var now = new Date()
+
             var interfaces = data.interfaces || []
             for (var i = 0; i < interfaces.length; i++) {
                 var iface = interfaces[i]
                 if (shouldSkip(iface.name)) continue
-                
+
                 var traffic = iface.traffic || {}
-                var day = traffic.day || []
-                if (day.length > 0) {
-                    totalRx += day[0].rx || 0
-                    totalTx += day[0].tx || 0
+                var days = traffic.day || []
+                for (var j = 0; j < days.length; j++) {
+                    var d = days[j].date || {}
+                    if (d.year === now.getFullYear() && d.month === now.getMonth() + 1
+                            && d.day === now.getDate()) {
+                        totalRx += days[j].rx || 0
+                        totalTx += days[j].tx || 0
+                    }
                 }
             }
             root.dailyDownload = totalRx
@@ -291,7 +299,7 @@ PlasmoidItem {
                     color:          Kirigami.Theme.positiveTextColor
                 }
                 Text {
-                    text:           root.fmt(root.dailyDownload)
+                    text:           root.fmtBytes(root.dailyDownload)
                     font.family:    interFont.status === FontLoader.Ready ? "Inter" : "sans-serif"
                     font.pixelSize: Kirigami.Units.gridUnit * 1.4
                     font.weight:    Font.Medium
@@ -310,7 +318,7 @@ PlasmoidItem {
                     color:          Kirigami.Theme.positiveTextColor
                 }
                 Text {
-                    text:           root.fmt(root.dailyUpload)
+                    text:           root.fmtBytes(root.dailyUpload)
                     font.family:    interFont.status === FontLoader.Ready ? "Inter" : "sans-serif"
                     font.pixelSize: Kirigami.Units.gridUnit * 1.4
                     font.weight:    Font.Medium
