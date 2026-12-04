@@ -9,45 +9,13 @@ PlasmoidItem {
 
     preferredRepresentation: compactRepresentation
 
-    toolTipItem: ColumnLayout {
-        spacing: Kirigami.Units.smallSpacing
-        
-        Kirigami.Heading {
-            text: "Today's Usage"
-            level: 3
-            Layout.alignment: Qt.AlignHCenter
-            Layout.bottomMargin: Kirigami.Units.smallSpacing
-        }
-
-        RowLayout {
-            spacing: Kirigami.Units.smallSpacing
-            Text {
-                text: "↓"
-                color: Kirigami.Theme.positiveTextColor
-                font.pixelSize: Kirigami.Units.gridUnit * 0.8
-            }
-            Text {
-                text: root.fmtBytes(root.dailyDownload)
-                color: Kirigami.Theme.textColor
-                font.pixelSize: Kirigami.Units.gridUnit * 0.8
-                font.family: interFont.status === FontLoader.Ready ? "Inter" : "sans-serif"
-            }
-        }
-
-        RowLayout {
-            spacing: Kirigami.Units.smallSpacing
-            Text {
-                text: "↑"
-                color: Kirigami.Theme.positiveTextColor
-                font.pixelSize: Kirigami.Units.gridUnit * 0.8
-            }
-            Text {
-                text: root.fmtBytes(root.dailyUpload)
-                color: Kirigami.Theme.textColor
-                font.pixelSize: Kirigami.Units.gridUnit * 0.8
-                font.family: interFont.status === FontLoader.Ready ? "Inter" : "sans-serif"
-            }
-        }
+    toolTipItem: UsageTooltip {
+        available:     root.usageAvailable
+        uploadBytes:   root.dailyUpload
+        downloadBytes: root.dailyDownload
+        updatedMs:     root.usageUpdatedMs
+        formatBytes:   root.fmtBytes
+        numberFont:    interFont.name
     }
 
     // ── Inter font ────────────────────────────────────────────────────────
@@ -64,6 +32,8 @@ PlasmoidItem {
     property real prevTime:      0
     property real dailyDownload: 0
     property real dailyUpload:   0
+    property bool usageAvailable: false   // vnStat gave us usable data
+    property real usageUpdatedMs: 0       // when vnStat last saved, epoch ms
 
     readonly property var skipPrefixes: [
         "lo", "tun", "virbr", "docker", "veth", "br-",
@@ -166,11 +136,16 @@ PlasmoidItem {
             // vnstat returns its newest day entry, which is still yesterday's
             // until it first saves after midnight — only count today's.
             var now = new Date()
+            var found = false
+            var updated = 0
 
             var interfaces = data.interfaces || []
             for (var i = 0; i < interfaces.length; i++) {
                 var iface = interfaces[i]
                 if (shouldSkip(iface.name)) continue
+                found = true
+                if (iface.updated && iface.updated.timestamp)
+                    updated = Math.max(updated, iface.updated.timestamp * 1000)
 
                 var traffic = iface.traffic || {}
                 var days = traffic.day || []
@@ -185,6 +160,8 @@ PlasmoidItem {
             }
             root.dailyDownload = totalRx
             root.dailyUpload   = totalTx
+            root.usageAvailable = found
+            root.usageUpdatedMs = updated
         } catch (e) {
             console.log("Error parsing vnstat JSON:", e)
         }
